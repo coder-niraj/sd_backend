@@ -1,0 +1,63 @@
+{
+  "name": "noide-js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "rimraf dist-server",
+    "transpile": "babel ./server --out-dir dist-server",
+    "server": "node ./dist-server/index.js",
+    "build": "npm-run-all clean transpile",
+    "dev": "npm-run-all build server",
+    "watch:dev": "nodemon",
+    "pm2-server": "pm2 start -f ./dist-server/index.js",
+    "log": "pm2 logs",
+    "list": "pm2 list",
+    "prod": "npm-run-all pm2-server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/cli": "^7.24.6",
+    "@babel/core": "^7.24.6",
+    "@babel/node": "^7.24.6",
+    "@babel/plugin-transform-runtime": "^7.24.6",
+    "@babel/polyfill": "^7.12.1",
+    "@babel/preset-env": "^7.24.6",
+    "@babel/runtime": "^7.24.6",
+    "axios": "^1.7.2",
+    "bcrypt": "^5.1.1",
+    "cheerio": "^1.0.0-rc.12",
+    "circular-json": "^0.5.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.30.1",
+    "mongoose": "^8.4.0",
+    "morgan": "^1.10.0",
+    "nodemon": "^3.1.1",
+    "npm-run-all": "^4.1.5",
+    "pm2": "^5.4.0",
+    "rimraf": "^5.0.7",
+    "socket.io": "^4.7.5",
+    "socketio": "^1.0.0",
+    "uuid": "^9.0.1",
+    "winston": "^3.13.0",
+    "ws": "^8.17.0"
+  },
+  "nodemonConfig": {
+    "exec": "npm run dev",
+    "watch": [
+      "server/*",
+      "public/*"
+    ],
+    "ignore": [
+      "**/__tests__/**",
+      "*.test.js",
+      "*.spec.js"
+    ]
+  }
+}
